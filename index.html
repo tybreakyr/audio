@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Open Jockey — AI radio DJ for free music</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Open Jockey</h1>
+    <p class="tagline">An AI radio jockey for Creative Commons music. No ads, no accounts, your keys.</p>
+    <button id="settings-btn" title="Settings" aria-label="Settings">&#9881;</button>
+  </header>
+
+  <main>
+    <section id="now-playing" class="card hidden">
+      <img id="artwork" alt="Album artwork" src="">
+      <div class="track-info">
+        <h2 id="track-name">—</h2>
+        <p id="track-artist">—</p>
+        <p class="license"><a id="track-license" href="#" target="_blank" rel="noopener">License</a></p>
+      </div>
+    </section>
+
+    <section id="dj-booth" class="card hidden">
+      <div class="dj-label">ON AIR</div>
+      <p id="banter"></p>
+    </section>
+
+    <audio id="player" controls></audio>
+
+    <section id="controls">
+      <button id="start-btn" class="primary">Start the radio</button>
+      <button id="skip-btn" class="hidden">Skip &#9197;</button>
+    </section>
+
+    <section id="request-bar">
+      <input id="request-input" type="text"
+             placeholder="Talk to the DJ — &quot;something mellow for a rainy night&quot;"
+             autocomplete="off">
+      <button id="request-btn">Request</button>
+    </section>
+
+    <section id="history" class="card hidden">
+      <h3>Set list</h3>
+      <ol id="history-list"></ol>
+    </section>
+
+    <p id="status" role="status"></p>
+  </main>
+
+  <dialog id="settings-dialog">
+    <form method="dialog" id="settings-form">
+      <h2>Settings</h2>
+
+      <h3>Music source</h3>
+      <label>
+        Jamendo client ID
+        <input type="text" name="jamendoClientId" placeholder="free at devportal.jamendo.com" required>
+      </label>
+
+      <h3>DJ brain (bring your own key)</h3>
+      <label>
+        Provider
+        <select name="provider">
+          <option value="anthropic">Anthropic (Claude)</option>
+          <option value="openai">OpenAI</option>
+          <option value="openrouter">OpenRouter</option>
+          <option value="ollama">Ollama (localhost)</option>
+          <option value="custom">Custom OpenAI-compatible</option>
+        </select>
+      </label>
+      <label>
+        API key
+        <input type="password" name="apiKey" placeholder="stored only in this browser">
+      </label>
+      <label>
+        Model
+        <input type="text" name="model" placeholder="claude-opus-4-8">
+      </label>
+      <label id="base-url-row" class="hidden">
+        Base URL
+        <input type="text" name="baseUrl" placeholder="http://localhost:11434/v1">
+      </label>
+
+      <h3>Voice</h3>
+      <label class="check">
+        <input type="checkbox" name="tts" checked>
+        Spoken DJ banter (uses your browser's built-in voice)
+      </label>
+
+      <p class="fine-print">
+        Everything is stored in <code>localStorage</code> on this device only. This site has
+        zero external scripts and never sends your keys anywhere except directly to the
+        provider you chose.
+      </p>
+
+      <div class="dialog-buttons">
+        <button value="cancel" formnovalidate>Cancel</button>
+        <button value="save" class="primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <footer>
+    <p>
+      Music streamed from <a href="https://www.jamendo.com" target="_blank" rel="noopener">Jamendo</a>
+      under Creative Commons licenses — always check each track's license before reuse.
+      <a href="https://github.com/" id="repo-link" target="_blank" rel="noopener">Source</a>
+    </p>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
